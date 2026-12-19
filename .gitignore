@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+node_modules/
+data/
+/models/
+.DS_Store
+
+*.db
+*.bak
+score.json
+week_check.csv

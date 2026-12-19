@@ -1,0 +1,1 @@
+python FULL_CODE/generate_submission.py --feedback {feedback} --as-of {asof} --out {out}

@@ -1,0 +1,781 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #15172a;
+  background: #070817;
+  font-synthesis: none;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.login-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  padding: 35px 24px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 10% 20%, rgba(20, 76, 155, .24), transparent 42%),
+    radial-gradient(ellipse at 90% 80%, rgba(126, 42, 179, .2), transparent 40%),
+    #050613;
+}
+
+.login-shell {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 1150px);
+  min-height: 630px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 9px solid rgba(255, 255, 255, .96);
+  border-radius: 28px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 35px 100px rgba(0, 0, 0, .45),
+    0 0 70px rgba(87, 95, 255, .12);
+}
+
+/* LEFT VISUAL PANEL */
+
+.visual-panel {
+  min-width: 0;
+  min-height: 612px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 35px 38px 28px;
+  color: white;
+  background:
+    linear-gradient(180deg, rgba(3, 7, 29, .2), rgba(3, 7, 29, .25)),
+    url("/prism-background.png") center / cover no-repeat,
+    #08132e;
+  --pointer-x: 0px;
+  --pointer-y: 0px;
+}
+
+.visual-panel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(3, 7, 28, .2), transparent 35%, rgba(3, 7, 25, .76)),
+    linear-gradient(90deg, rgba(2, 6, 25, .35), transparent 85%);
+}
+
+.visual-panel::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .18;
+  background-image: radial-gradient(rgba(255,255,255,.7) .6px, transparent .6px);
+  background-size: 5px 5px;
+}
+
+.visual-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 3;
+}
+
+.visual-top > span,
+.mobile-brand > span {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 5px;
+}
+
+.prism-logo {
+  width: 43px;
+  height: 39px;
+  flex-shrink: 0;
+}
+
+.prism-logo svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.visual-copy {
+  position: relative;
+  z-index: 3;
+  margin-top: auto;
+  margin-bottom: 42px;
+  max-width: 470px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #c5d5ff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  margin-bottom: 20px;
+}
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #64f4ed;
+  box-shadow: 0 0 12px #64f4ed;
+}
+
+.visual-copy h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(42px, 5vw, 65px);
+  line-height: .99;
+  font-weight: 700;
+  letter-spacing: -3px;
+  margin-bottom: 22px;
+}
+
+.visual-copy h1 span {
+  background: linear-gradient(95deg, #a6ff74 0%, #50e5d4 50%, #71baff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.visual-copy p {
+  max-width: 340px;
+  color: rgba(235, 240, 255, .85);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.visual-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 3;
+  color: rgba(219, 229, 255, .75);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.visual-footer-line {
+  width: 35px;
+  height: 1px;
+  background: rgba(255,255,255,.45);
+}
+
+.crystal-art {
+  position: absolute;
+  z-index: 1;
+  width: min(100%, 610px);
+  height: auto;
+  top: 5%;
+  left: 50%;
+  overflow: visible;
+  transform: translate(
+    calc(-50% + var(--pointer-x)),
+    var(--pointer-y)
+  );
+  transition: transform .25s ease-out;
+  pointer-events: none;
+  filter: drop-shadow(0 0 22px rgba(79, 178, 255, .2));
+}
+
+.crystal {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: filter .3s ease;
+  animation: crystal-drift 9s ease-in-out infinite;
+}
+
+.crystal-large {
+  animation-duration: 10s;
+}
+
+.crystal-left {
+  animation-delay: -3s;
+  animation-duration: 8s;
+}
+
+.crystal-right {
+  animation-delay: -5s;
+  animation-duration: 11s;
+}
+
+.crystal-tiny {
+  animation-delay: -2s;
+  animation-duration: 7s;
+}
+
+.crystal-bottom {
+  animation-delay: -4s;
+}
+
+.visual-panel:hover .crystal-large {
+  filter: drop-shadow(0 0 20px rgba(90, 229, 255, .85));
+}
+
+.visual-panel:hover .crystal-small {
+  filter: drop-shadow(0 0 15px rgba(205, 119, 255, .75));
+}
+
+@keyframes crystal-drift {
+  0%, 100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  50% {
+    translate: 0 -17px;
+    rotate: 3deg;
+  }
+}
+
+/* RIGHT WHITE LOGIN PANEL */
+
+.form-panel {
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+  color: #151626;
+  padding: 38px clamp(30px, 6vw, 78px);
+}
+
+.form-inner {
+  width: 100%;
+  max-width: 440px;
+}
+
+.form-heading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.form-logo {
+  width: 49px;
+  height: 43px;
+  margin: 0 auto 5px;
+}
+
+.form-logo .prism-logo {
+  width: 100%;
+  height: 100%;
+}
+
+.form-heading h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 35px;
+  font-weight: 600;
+  letter-spacing: -1.4px;
+  margin-bottom: 7px;
+  color: #171827;
+}
+
+.form-heading p {
+  color: #85858d;
+  font-size: 13px;
+}
+
+.login-form {
+  width: 100%;
+}
+
+.field-group {
+  margin-bottom: 19px;
+}
+
+.field-group > label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #373744;
+  margin-bottom: 7px;
+}
+
+.field {
+  width: 100%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #9a9aa3;
+  border-bottom: 1px solid #dedee3;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.field:focus-within {
+  border-color: #5c74d9;
+  box-shadow: 0 2px 0 rgba(92, 116, 217, .12);
+}
+
+.field input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #202130;
+  font-size: 13px;
+}
+
+.field input::placeholder {
+  color: #9999a1;
+}
+
+.eye-button {
+  border: 0;
+  background: transparent;
+  color: #888995;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 5px;
+}
+
+.eye-button:hover {
+  color: #4e5dc1;
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 5px 0 27px;
+}
+
+.remember-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #4f505a;
+  font-size: 11px;
+  cursor: pointer;
+  position: relative;
+}
+
+.remember-option input {
+  position: absolute;
+  opacity: 0;
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+}
+
+.custom-checkbox {
+  width: 17px;
+  height: 17px;
+  border: 1px solid #c8c8d0;
+  border-radius: 4px;
+  background: #fff;
+  transition: .2s;
+}
+
+.remember-option input:checked + .custom-checkbox {
+  background: #5365d5;
+  border-color: #5365d5;
+  box-shadow: inset 0 0 0 3px #fff;
+}
+
+.remember-option input:focus-visible + .custom-checkbox {
+  outline: 2px solid #8b9aff;
+  outline-offset: 2px;
+}
+
+.forgot-button {
+  border: 0;
+  background: transparent;
+  color: #282a36;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.forgot-button:hover,
+.signup-line button:hover {
+  color: #5969d6;
+}
+
+.sign-in-button {
+  width: 100%;
+  min-height: 55px;
+  padding: 5px 6px 5px 23px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  border-radius: 13px;
+  color: white;
+  background:
+    linear-gradient(100deg, #091b43 0%, #243e86 50%, #542c86 100%);
+  box-shadow: 0 9px 23px rgba(34, 47, 111, .19);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .22s, box-shadow .22s;
+  overflow: hidden;
+}
+
+.sign-in-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 13px 28px rgba(47, 58, 142, .28);
+}
+
+.button-arrow {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #172044;
+  background: linear-gradient(135deg, #65eff0, #a8f46e);
+  transition: transform .2s;
+}
+
+.sign-in-button:hover .button-arrow {
+  transform: rotate(45deg);
+}
+
+.form-message {
+  margin-top: 13px;
+  color: #5966bd;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.signup-line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 18px;
+  font-size: 11px;
+  color: #555660;
+}
+
+.signup-line button {
+  border: 0;
+  background: transparent;
+  color: #4055ad;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.or-divider {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 24px 0 17px;
+}
+
+.or-divider span {
+  flex: 1;
+  height: 1px;
+  background: #e7e7eb;
+}
+
+.or-divider small {
+  color: #888995;
+  font-size: 10px;
+}
+
+.google-button {
+  width: 100%;
+  min-height: 55px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+  border: 1px solid #e1e1e6;
+  border-radius: 13px;
+  background: white;
+  color: #252633;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+
+.google-button:hover {
+  border-color: #b9bee3;
+  background: #fafaff;
+}
+
+.google-letter {
+  font-family: Arial, sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  background: conic-gradient(from -45deg, #4285F4 0 25%, #34A853 25% 48%, #FBBC05 48% 72%, #EA4335 72%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.google-arrow {
+  position: absolute;
+  right: 7px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #e6e6eb;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #555766;
+}
+
+.form-security {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin-top: 28px;
+  color: #9999a2;
+  font-size: 10px;
+}
+
+.form-security svg {
+  color: #6b80c9;
+}
+
+.mobile-brand {
+  display: none;
+}
+
+.page-note {
+  position: relative;
+  z-index: 2;
+  color: rgba(206, 211, 237, .58);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.page-note span {
+  color: #9b72ed;
+  margin: 0 5px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .login-page {
+    padding: 22px 16px;
+  }
+
+  .login-shell {
+    width: min(100%, 760px);
+    grid-template-columns: .9fr 1.1fr;
+    min-height: 590px;
+  }
+
+  .visual-panel {
+    min-height: 572px;
+    padding: 28px 25px 23px;
+  }
+
+  .visual-copy h1 {
+    font-size: clamp(36px, 5vw, 49px);
+    letter-spacing: -2px;
+  }
+
+  .form-panel {
+    padding: 30px 28px;
+  }
+
+  .form-heading h2 {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 650px) {
+  .login-page {
+    padding: 18px 13px;
+    overflow-y: auto;
+    justify-content: flex-start;
+  }
+
+  .login-shell {
+    width: min(100%, 430px);
+    min-height: auto;
+    grid-template-columns: 1fr;
+    border-width: 5px;
+    border-radius: 22px;
+  }
+
+  .visual-panel {
+    min-height: 230px;
+    padding: 18px 21px;
+  }
+
+  .visual-top {
+    display: none;
+  }
+
+  .visual-copy {
+    margin: auto 0 8px;
+    max-width: 100%;
+  }
+
+  .eyebrow {
+    font-size: 7px;
+    margin-bottom: 10px;
+  }
+
+  .visual-copy h1 {
+    font-size: 39px;
+    letter-spacing: -2px;
+    margin-bottom: 9px;
+  }
+
+  .visual-copy p {
+    max-width: 290px;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .visual-footer {
+    display: none;
+  }
+
+  .crystal-art {
+    width: 80%;
+    left: 76%;
+    top: -27%;
+    opacity: .7;
+  }
+
+  .form-panel {
+    padding: 28px 23px 25px;
+  }
+
+  .mobile-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 23px;
+  }
+
+  .mobile-brand .prism-logo {
+    width: 34px;
+    height: 31px;
+  }
+
+  .mobile-brand > span {
+    font-size: 15px;
+    letter-spacing: 4px;
+    color: #1d2034;
+  }
+
+  .form-heading {
+    margin-bottom: 27px;
+  }
+
+  .form-logo {
+    display: none;
+  }
+
+  .form-heading h2 {
+    font-size: 30px;
+  }
+
+  .form-security {
+    margin-top: 21px;
+  }
+
+  .page-note {
+    font-size: 7px;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 360px) {
+  .form-panel {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+
+  .form-options {
+    align-items: flex-start;
+  }
+
+  .forgot-button {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+/* Official PRISM logo */
+.prism-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 75px;
+  height: 65px;
+  flex-shrink: 0;
+}
+
+.prism-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.form-logo {
+  width: 90px;
+  height: 75px;
+  margin: 0 auto 8px;
+}
+
+.mobile-brand .prism-logo {
+  width: 55px;
+  height: 48px;
+}
